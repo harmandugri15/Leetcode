@@ -16,7 +16,6 @@
 class Solution {
     List<List<Integer>> result=new ArrayList<>();
     public List<List<Integer>> pathSum(TreeNode root, int targetSum) {
-       
         List<Integer> a=new ArrayList<>();
         dfs(root,0,a,targetSum);
         return result;
