@@ -1,36 +1,29 @@
-/**
- * Definition for a binary tree node.
- * public class TreeNode {
- *     int val;
- *     TreeNode left;
- *     TreeNode right;
- *     TreeNode() {}
- *     TreeNode(int val) { this.val = val; }
- *     TreeNode(int val, TreeNode left, TreeNode right) {
- *         this.val = val;
- *         this.left = left;
- *         this.right = right;
- *     }
- * }
- */
 class Solution {
-    List<List<Integer>> result=new ArrayList<>();
     public List<List<Integer>> pathSum(TreeNode root, int targetSum) {
-        List<Integer> arr=new ArrayList<>();
-        dfs(root,0,arr,targetSum);
+        List<List<Integer>> result = new ArrayList<>();
+        if (root == null) {
+            return result;
+        }
+        dfs(root, targetSum, new ArrayList<>(), result);
         return result;
     }
-    public void dfs(TreeNode root,int currsum,List<Integer> arr,int target){
-        if(root==null){
-            return;
+
+    private void dfs(TreeNode node, int remainingSum, List<Integer> path, List<List<Integer>> result) {
+        path.add(node.val);
+
+        if (node.left == null && node.right == null) {
+            if (remainingSum == node.val) {
+                result.add(new ArrayList<>(path));
+            }
+        } else {
+            if (node.left != null) {
+                dfs(node.left, remainingSum - node.val, path, result);
+            }
+            if (node.right != null) {
+                dfs(node.right, remainingSum - node.val, path, result);
+            }
         }
-        currsum+=root.val;
-        arr.add(root.val);
-        if(root.right==null && root.left==null && currsum==target){
-            result.add(new ArrayList(arr));
-        }
-        dfs(root.left,currsum,arr,target);
-        dfs(root.right,currsum,arr,target);
-        arr.remove(arr.size()-1);
+
+        path.remove(path.size() - 1);
     }
 }
