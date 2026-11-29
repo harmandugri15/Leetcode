@@ -1,19 +1,18 @@
 class Solution {
-    private int maxSum = Integer.MIN_VALUE;
+    int maxsum = Integer.MIN_VALUE;
 
     public int maxPathSum(TreeNode root) {
         dfs(root);
-        return maxSum;
+        return maxsum;
     }
 
-    private int dfs(TreeNode node) {
-        if (node == null) {
+    public int dfs(TreeNode root) {
+        if (root == null) {
             return 0;
         }
-        int leftGain = Math.max(0, dfs(node.left));
-        int rightGain = Math.max(0, dfs(node.right));
-        int currentArchSum = node.val + leftGain + rightGain;
-        maxSum = Math.max(maxSum, currentArchSum);
-        return node.val + Math.max(leftGain, rightGain);
+        int left = Math.max(0, dfs(root.left));
+        int right = Math.max(0, dfs(root.right));
+        maxsum = Math.max(maxsum, root.val + left + right);
+        return root.val + Math.max(left, right);
     }
 }
