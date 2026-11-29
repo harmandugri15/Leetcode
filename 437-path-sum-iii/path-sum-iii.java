@@ -20,19 +20,20 @@ class Solution {
             return 0;
         }
         dfs(root,0L,targetSum);
+
         pathSum(root.left,targetSum);
         pathSum(root.right,targetSum);
         return count;
     }
-    public void dfs(TreeNode root,Long currsum,int targetSum){
+    public void dfs(TreeNode root,Long currsum,int target){
         if(root==null){
             return;
         }
         currsum+=root.val;
-        if(currsum==targetSum){
+        if(currsum==target){
             count++;
         }
-        dfs(root.left,currsum,targetSum);
-        dfs(root.right,currsum,targetSum);
+        dfs(root.right,currsum,target);
+        dfs(root.left, currsum,target);
     }
 }
