@@ -16,17 +16,17 @@
 class Solution {
     public boolean hasPathSum(TreeNode root, int targetSum) {
         return dfs(root,0,targetSum);
-
     }
     public boolean dfs(TreeNode root,int currsum,int target){
         if(root==null){
             return false;
         }
         currsum+=root.val;
-        if(root.right==null && root.left==null){
-            return currsum==target;
+        if(root.left==null && root.right==null ){
+            if(currsum==target){
+                return true;
+            }
         }
-        return dfs(root.left,currsum,target) || dfs(root.right,currsum,target); 
-
+        return dfs(root.left,currsum,target) || dfs(root.right,currsum, target);
     }
 }
