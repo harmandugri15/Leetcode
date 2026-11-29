@@ -1,36 +1,40 @@
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
 class Solution {
-    int mx = 0;
-
+    int mx=0;
     public int longestUnivaluePath(TreeNode root) {
         dfs(root);
         return mx;
     }
-
-    // Returns the longest univalue path going down from 'node'
-    private int dfs(TreeNode node) {
-        if (node == null) {
+    public void dfs(TreeNode root){
+        if(root==null){
+            return;
+        }
+        int left1=ok(root.left,root.val);
+        int right1=ok(root.right,root.val);
+        mx=Math.max(mx,left1+right1);
+        dfs(root.left);
+        dfs(root.right);
+    }
+    public int ok(TreeNode root,int value){
+        if(root==null || root.val!=value){
             return 0;
         }
-
-        // 1. Get longest univalue paths from left and right subtrees
-        int leftPath = dfs(node.left);
-        int rightPath = dfs(node.right);
-
-        // 2. Extend the path only if the child matches the current node's value
-        int leftArrow = 0;
-        int rightArrow = 0;
-
-        if (node.left != null && node.left.val == node.val) {
-            leftArrow = leftPath + 1;
-        }
-        if (node.right != null && node.right.val == node.val) {
-            rightArrow = rightPath + 1;
-        }
-
-        // 3. Update global max (path passing through current node)
-        mx = Math.max(mx, leftArrow + rightArrow);
-
-        // 4. Return the longer single branch to the parent
-        return Math.max(leftArrow, rightArrow);
+        int leftheight=ok(root.left,value);
+        int rightheight=ok(root.right,value);
+        return 1+Math.max(leftheight,rightheight);
     }
 }
