@@ -18,11 +18,11 @@ class Solution {
         if(root==null){
             return null;
         }
-        if(key<root.val){
-            root.left=deleteNode(root.left,key);
-        }
-        else if(key>root.val){
+        if(root.val<key){
             root.right=deleteNode(root.right,key);
+        }
+        else if(root.val>key){
+            root.left=deleteNode(root.left,key);
         }
         else{
             if(root.right==null){
