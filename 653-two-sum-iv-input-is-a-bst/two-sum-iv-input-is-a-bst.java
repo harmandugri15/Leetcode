@@ -14,18 +14,15 @@
  * }
  */
 class Solution {
+    HashSet<Integer> hs=new HashSet<>();
     public boolean findTarget(TreeNode root, int k) {
-        HashSet<Integer> hs=new HashSet<>();
-        return dfs(root,k,hs);
-    }
-    public boolean dfs(TreeNode root,int k,HashSet<Integer> hs){
-        if(root==null){
+         if(root==null){
             return false;
         }
         if(hs.contains(k-root.val)){
             return true;
         }
         hs.add(root.val);
-        return dfs(root.right,k,hs) || dfs(root.left,k,hs); 
+        return findTarget(root.right,k) || findTarget(root.left,k); 
     }
 }
