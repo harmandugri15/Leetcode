@@ -1,6 +1,6 @@
 class Solution {
     public int findCenter(int[][] edges) {
-        int[] conn=new int[100001];
+        int[] conn=new int[edges.length+2];
         for(int[] i:edges){
             int a=i[0];
             int b=i[1];
