@@ -1,33 +1,30 @@
 class Solution {
-    public void dfs(List<List<Integer>> graph,int source,int destination,boolean[] visited){
+    public boolean validPath(int n, int[][] edges, int source, int destination) {
+        boolean[] visited=new boolean[n];
+        ArrayList<ArrayList<Integer>> arr=new ArrayList<>();
+        for(int i=0;i<n;i++){
+            arr.add(new ArrayList<>());
+        }
+        for(int[] i : edges){
+            int u=i[0];
+            int v=i[1];
+            arr.get(u).add(v);
+            arr.get(v).add(u);
+        }
+        dfs(visited,arr,source,destination);
+        return visited[destination];
+    }
+    public void dfs(boolean[] visited,ArrayList<ArrayList<Integer>> arr,int source,int destination){
         if(source==destination){
             visited[destination]=true;
             return;
         }
         visited[source]=true;
-        for(int i:graph.get(source)){
+        for(int i:arr.get(source)){
             if(!visited[i]){
-                dfs(graph,i,destination,visited);
+                dfs(visited,arr,i,destination);
             }
         }
-    }
-    public boolean validPath(int n, int[][] edges, int source, int destination) {
-
-        List<List<Integer>> graph = new ArrayList<>();
-        for (int i = 0; i < n; i++) {
-            graph.add(new ArrayList<>());
-        }
-        for (int[] edge : edges) {
-            int u = edge[0];
-            int v = edge[1];
-            graph.get(u).add(v);
-            graph.get(v).add(u); // Undirected: add both ways
-        }
-
-        boolean[] visited=new boolean[n];
-        dfs(graph,source,destination,visited);
-
         
-        return visited[destination];
     }
 }
