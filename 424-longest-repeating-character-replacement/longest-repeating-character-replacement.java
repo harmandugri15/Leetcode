@@ -1,17 +1,17 @@
 class Solution {
     public int characterReplacement(String s, int k) {
-        int l=0,ml=0,mf=0;
+        int left=0,maxlen=0,maxfreq=0;
         int freq[]=new int[26];
-        for(int r=0;r<s.length();r++){
-            int index=s.charAt(r)-'A';
+        for(int right=0;right<s.length();right++){
+            int index=s.charAt(right)-'A';
             freq[index]++;
-            mf=Math.max(mf,freq[index]);
-            while((r-l+1)-mf>k){
-                freq[s.charAt(l)-'A']--;
-                l++;
+            maxfreq=Math.max(maxfreq,freq[index]);
+            while((right-left+1)-maxfreq> k){
+                freq[s.charAt(left)-'A']--;
+                left++;
             }
-            ml=Math.max(ml,r-l+1);
+            maxlen=Math.max(maxlen,right-left+1);
         }
-        return ml;
+        return maxlen;
     }
 }
