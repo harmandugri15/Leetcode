@@ -1,29 +1,28 @@
 class Solution {
-    public boolean ispall(String s, int start, int end) {
-        while (start < end) {
-            if (s.charAt(start++) != s.charAt(end--)) {
-                return false;
-            }
-        }
-        return true;
-    }
-
     public String longestPalindrome(String s) {
         if (s == null || s.length() < 1) return "";
         
-        int maxLen = 0;
-        int bestStart = 0;
-
+        int start = 0;
+        int end = 0;
+        
         for (int i = 0; i < s.length(); i++) {
-            for (int j = i; j < s.length(); j++) {
-                // Only check ispall if this substring is longer than our current best
-                if (j - i + 1 > maxLen && ispall(s, i, j)) {
-                    maxLen = j - i + 1;
-                    bestStart = i;
-                }
+            int len1 = expandAroundCenter(s, i, i);
+            int len2 = expandAroundCenter(s, i, i + 1);
+            int maxLen = Math.max(len1, len2);
+            if (maxLen > end - start) {
+                start = i - (maxLen - 1) / 2;
+                end = i + maxLen / 2;
             }
         }
         
-        return s.substring(bestStart, bestStart + maxLen);
+        return s.substring(start, end + 1);
+    }
+    
+    private int expandAroundCenter(String s, int left, int right) {
+        while (left >= 0 && right < s.length() && s.charAt(left) == s.charAt(right)) {
+            left--;
+            right++;
+        }
+        return right - left - 1;
     }
 }
