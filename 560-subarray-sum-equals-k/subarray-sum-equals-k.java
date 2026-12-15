@@ -1,16 +1,21 @@
+import java.util.HashMap;
+import java.util.Map;
+
 class Solution {
     public int subarraySum(int[] nums, int k) {
-        HashMap<Integer,Integer> hmap=new HashMap<>();
-        int currsum=0;
-        int count=0;
-        hmap.put(0,1);
-        for(int i=0;i<nums.length;i++){
-            currsum+=nums[i];
-            if(hmap.containsKey(currsum-k)){
-                count+=hmap.get(currsum-k);
+        int count = 0;
+        int prefixSum = 0;
+        Map<Integer, Integer> map = new HashMap<>();
+        map.put(0, 1);
+        
+        for (int num : nums) {
+            prefixSum += num;
+            if (map.containsKey(prefixSum - k)) {
+                count += map.get(prefixSum - k);
             }
-            hmap.put(currsum,hmap.getOrDefault(currsum,0)+1);
+            map.put(prefixSum, map.getOrDefault(prefixSum, 0) + 1);
         }
+        
         return count;
     }
 }
