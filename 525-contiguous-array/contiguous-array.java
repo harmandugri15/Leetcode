@@ -17,8 +17,7 @@ class Solution {
                 sum+=1;
             }
             if (hmap.containsKey(sum)) {
-                int prev = hmap.get(sum);
-                maxlen = Math.max(maxlen, i - prev);
+                maxlen = Math.max(maxlen, i - hmap.get(sum));
             }
             else {
                 hmap.put(sum, i);
