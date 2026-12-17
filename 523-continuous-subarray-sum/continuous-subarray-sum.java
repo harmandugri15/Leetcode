@@ -1,26 +1,20 @@
-import java.util.HashMap;
-import java.util.Map;
-
 class Solution {
     public boolean checkSubarraySum(int[] nums, int k) {
-        Map<Integer, Integer> remainderMap = new HashMap<>();
-        remainderMap.put(0, -1); 
-        
-        int currSum = 0;
-        
-        for (int i = 0; i < nums.length; i++) {
-            currSum += nums[i];
-            int remainder = currSum % k;
-            
-            if (remainderMap.containsKey(remainder)) {
-                if (i - remainderMap.get(remainder) >= 2) {
+        int runningSum=0;
+        HashMap<Integer,Integer> hmap=new HashMap<>();
+        hmap.put(0,-1);
+        for(int i=0;i<nums.length;i++){
+            runningSum+=nums[i];
+            int remainder=runningSum%k;
+            if(hmap.containsKey(remainder)){
+                if(i-hmap.get(remainder)>=2){
                     return true;
                 }
-            } else {
-                remainderMap.put(remainder, i);
+            }
+            else{
+                hmap.put(remainder,i);
             }
         }
-        
         return false;
     }
 }
