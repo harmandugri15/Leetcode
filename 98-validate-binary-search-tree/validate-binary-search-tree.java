@@ -16,20 +16,20 @@
 class Solution {
     public boolean isValidBST(TreeNode root) {
         ArrayList<Integer> arr=new ArrayList<>();
-        dfs(root,arr);
+        inorder(root,arr);
         for(int i=0;i<arr.size()-1;i++){
-            if(arr.get(i)>=arr.get(i+1)){
+            if(arr.get(i+1)<=arr.get(i)){
                 return false;
             }
         }
         return true;
     }
-    public void dfs(TreeNode root,ArrayList<Integer> arr){
+    public void inorder(TreeNode root,ArrayList<Integer> arr){
         if(root==null){
             return;
         }
-        dfs(root.left,arr);
+        inorder(root.left,arr);
         arr.add(root.val);
-        dfs(root.right,arr);
+        inorder(root.right,arr);
     }
 }
