@@ -15,18 +15,21 @@
  */
 class Solution {
     public boolean hasPathSum(TreeNode root, int targetSum) {
-        return dfs(root,0,targetSum);
+        if(root==null){
+            return false;
+        }
+        return summ(root,0,targetSum);
     }
-    public boolean dfs(TreeNode root,int currsum,int target){
+    public boolean summ(TreeNode root,int currsum,int targetSum){
         if(root==null){
             return false;
         }
         currsum+=root.val;
-        if(root.left==null && root.right==null ){
-            if(currsum==target){
+        if(root.left==null && root.right==null){
+            if(currsum==targetSum){
                 return true;
             }
         }
-        return dfs(root.left,currsum,target) || dfs(root.right,currsum, target);
+        return summ(root.left,currsum,targetSum) || summ(root.right,currsum,targetSum);
     }
 }
